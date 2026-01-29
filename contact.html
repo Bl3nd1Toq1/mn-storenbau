@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="de">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kontakt - MN-Storenbau GmbH</title>
+    <meta name="description" content="Nehmen Sie Kontakt auf. Wir beraten Sie gerne telefonisch oder vor Ort.">
+    <link rel="stylesheet" href="/src/css/services.css">
+    <style>
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid #ccc;
+            border-radius: var(--radius-sm);
+            font-family: inherit;
+        }
+
+        .form-control:focus {
+            border-color: var(--color-primary);
+            outline: none;
+        }
+
+        @media (max-width: 768px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <script type="module" src="/src/js/main.js"></script>
+
+    <main>
+        <section class="page-header">
+            <div class="container">
+                <h1>Kontakt</h1>
+                <div class="breadcrumb">
+                    <a href="/">Home</a> / <span>Kontakt</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="section">
+            <div class="container contact-wrapper">
+                <!-- Contact Info -->
+                <div class="contact-details">
+                    <h2>Hier finden Sie uns</h2>
+                    <p class="mb-md">MN-Storenbau GmbH<br>Grundstrasse 11<br>6343 Rotkreuz</p>
+                    <p class="mb-md"><strong>Filiale:</strong><br>Güterstrasse 17<br>5014 Gretzenbach</p>
+
+                    <p><strong>Telefon:</strong> <a href="tel:+41763850087">+41 76 385 00 87</a></p>
+                    <p><strong>E-Mail:</strong> <a href="mailto:info@mn-storenbau.ch">info@mn-storenbau.ch</a>
+                    </p>
+
+                    <h3 class="mt-md">Öffnungszeiten</h3>
+                    <p>Mo - Fr: 08:00 - 17:00 Uhr<br>Sa: Nach Vereinbarung</p>
+
+                    <div style="margin-top: 2rem; height: 300px; border-radius: var(--radius-md); overflow: hidden;">
+                        <iframe width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0"
+                            marginwidth="0"
+                            src="https://maps.google.com/maps?q=Grundstrasse+11,+6343+Rotkreuz&t=&z=14&ie=UTF8&iwloc=&output=embed"></iframe>
+                    </div>
+                </div>
+
+                <!-- Contact Form -->
+                <div class="contact-form">
+                    <h2>Schreiben Sie uns</h2>
+                    <p class="mb-md">Fordern Sie eine kostenlose Beratung oder ein Angebot an.</p>
+
+                    <form action="#" method="POST">
+                        <div class="form-group">
+                            <label for="name">Name</label>
+                            <input type="text" id="name" name="name" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">E-Mail</label>
+                            <input type="email" id="email" name="email" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Telefon (optional)</label>
+                            <input type="tel" id="phone" name="phone" class="form-control">
+                        </div>
+                        <div class="form-group">
+                            <label for="subject">Betreff</label>
+                            <select id="subject" name="subject" class="form-control">
+                                <option>Bitte wählen...</option>
+                                <option>Beratungstermin</option>
+                                <option>Angebot anfordern</option>
+                                <option>Reparatur</option>
+                                <option>Sonstiges</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="message">Nachricht</label>
+                            <textarea id="message" name="message" rows="5" class="form-control" required></textarea>
+                        </div>
+                        <div class="form-group">
+                            <label>
+                                <input type="checkbox" required> Ich stimme der Datenschutzerklärung zu.
+                            </label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Nachricht senden</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
