@@ -1,26 +1,36 @@
 import { defineConfig } from 'vite';
-import { glob } from 'glob';
-import path from 'node:path';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 
-// Get all HTML files relative to the project root
-const htmlFiles = glob.sync('**/*.html', {
-  ignore: ['node_modules/**', 'dist/**'],
-  posix: true // Ensure forward slashes even on Windows
-});
-
-// Create input object with absolute paths for Rollup
-const input = {};
-htmlFiles.forEach(file => {
-  // Create a safe key for rollup (e.g., 'en_services_planning')
-  const name = file.replace('.html', '').replace(/\//g, '_');
-  input[name] = path.resolve(process.cwd(), file);
-});
+const __dirname = fileURLToPath(new URL('.', import.meta.url));
 
 export default defineConfig({
   build: {
     outDir: 'dist',
     rollupOptions: {
-      input
+      input: {
+        main: resolve(__dirname, 'index.html'),
+        about: resolve(__dirname, 'about.html'),
+        references: resolve(__dirname, 'references.html'),
+        contact: resolve(__dirname, 'contact.html'),
+        impressum: resolve(__dirname, 'impressum.html'),
+        // Services
+        planning: resolve(__dirname, 'services/planning.html'),
+        installation: resolve(__dirname, 'services/installation.html'),
+        repair: resolve(__dirname, 'services/repair.html'),
+        motorization: resolve(__dirname, 'services/motorization.html'),
+        specials: resolve(__dirname, 'services/specials.html'),
+        // English
+        en_main: resolve(__dirname, 'en/index.html'),
+        en_about: resolve(__dirname, 'en/about.html'),
+        en_references: resolve(__dirname, 'en/references.html'),
+        en_contact: resolve(__dirname, 'en/contact.html'),
+        en_planning: resolve(__dirname, 'en/services/planning.html'),
+        en_installation: resolve(__dirname, 'en/services/installation.html'),
+        en_repair: resolve(__dirname, 'en/services/repair.html'),
+        en_motorization: resolve(__dirname, 'en/services/motorization.html'),
+        en_specials: resolve(__dirname, 'en/services/specials.html'),
+      }
     }
   }
 });
